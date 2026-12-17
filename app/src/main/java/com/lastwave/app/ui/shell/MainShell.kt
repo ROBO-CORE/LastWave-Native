@@ -129,6 +129,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.core.graphics.scale
+import com.lastwave.app.ui.offline.OfflineScreen
 import com.lastwave.app.ui.theme.drawInteractiveGlass
 import com.lastwave.app.ui.theme.liquidGlass
 import com.lastwave.app.ui.theme.rememberGlassInteraction
@@ -217,6 +218,7 @@ private enum class MainTab(val labelRes: Int) {
     FEED(R.string.nav_feed),
     STATS(R.string.nav_stats),
     PLAYLISTS(R.string.nav_playlists),
+    OFFLINE(R.string.nav_offline),
 }
 
 /** Shared with any screen hosted inside [MainShell] so their scrolling
@@ -500,6 +502,7 @@ fun MainShell(
                             onOpenFeedPlaylist = onOpenFeedPlaylist,
                             onOpenGenerator = onOpenGenerator,
                         )
+                        MainTab.OFFLINE -> OfflineScreen()
                     }
                 }
             }
@@ -1322,6 +1325,7 @@ private fun MainTab.icon(selected: Boolean = true): ImageVector = when (this) {
     MainTab.FEED -> if (selected) Icons.Rounded.Home else Icons.Rounded.Home
     MainTab.STATS -> if (selected) Icons.Rounded.Leaderboard else Icons.Rounded.Leaderboard
     MainTab.PLAYLISTS -> if (selected) Icons.AutoMirrored.Rounded.QueueMusic else Icons.AutoMirrored.Rounded.QueueMusic
+    MainTab.OFFLINE -> Icons.Rounded.CloudDownload
 }
 
 @Composable

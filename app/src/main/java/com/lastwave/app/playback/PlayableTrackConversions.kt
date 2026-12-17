@@ -10,12 +10,11 @@ internal fun PlayableTrack.toGeneratedTrack() = GeneratedTrack(
     album = album,
     trackNumber = trackNumber,
     durationMs = durationMs,
-    // Pure device-local files (no videoId) keep their storage path/URI so offline likes
-    // and offline playlists operate on the file directly.
+    // Only files with no videoId keep their path/URI. A song with a videoId that plays from
+    // its downloaded file must stay a YouTube track, or the heart looks for a "local:" like.
     url = if (videoId.isNullOrBlank()) {
         LocalAudioFormats.importedPathOrNull(playbackUrl).orEmpty()
     } else {
-        LocalAudioFormats.importedPathOrNull(playbackUrl)
-            ?: "https://music.youtube.com/watch?v=$videoId"
+        "https://music.youtube.com/watch?v=$videoId"
     },
 )
